@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071426">
+<title>Wesley Assistência</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--bg:#050b14;--panel:#0d1b2e;--panel2:#122642;--blue:#168cff;--text:#f4f8ff;--muted:#a9bad0}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#071426,#03070d 70%);color:var(--text);font:16px system-ui,Arial,sans-serif}
+header{padding:28px 20px 22px;background:#071426;border-bottom:1px solid #18385d}
+.wrap{max-width:760px;margin:auto;padding:18px}
+.brand{font-size:25px;font-weight:800;letter-spacing:.2px}.brand span{color:#36a0ff}
+.sub{color:var(--muted);margin-top:5px;font-size:14px}
+.hero{padding:24px 0 10px}.hero h1{font-size:27px;line-height:1.15;margin:0 0 10px}.hero p{color:var(--muted);margin:0}
+.card{background:var(--panel);border:1px solid #1c3858;border-radius:18px;padding:18px;margin:16px 0;box-shadow:0 12px 30px #0003}
+h2{font-size:19px;margin:0 0 14px}label{display:block;font-size:13px;color:#c5d5e8;margin:12px 0 6px}
+input,select,textarea{width:100%;padding:13px;border-radius:11px;border:1px solid #294767;background:#071426;color:white;font:inherit}
+textarea{min-height:85px;resize:vertical}button,.btn{border:0;border-radius:12px;padding:14px 16px;background:var(--blue);color:white;font-weight:750;font-size:15px;width:100%;margin-top:14px;cursor:pointer;text-align:center;text-decoration:none;display:block}
+.secondary{background:#173455;border:1px solid #2c5b8c}.hint{color:var(--muted);font-size:12px;line-height:1.5}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{background:var(--panel2);border:1px solid #24466b;border-radius:13px;padding:13px;font-size:14px}
+footer{text-align:center;color:#7f94ad;font-size:12px;padding:22px}
+.success{display:none;background:#103b2d;border:1px solid #267b5a;padding:12px;border-radius:10px;margin-top:12px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand">WESLEY <span>ASSISTÊNCIA</span></div><div class="sub">Conserto de celulares com atendimento online</div></div></header>
+<main class="wrap">
+<section class="hero"><h1>Seu celular precisa de reparo?</h1><p>Solicite seu orçamento sem sair de casa. Você envia os dados e nós analisamos o aparelho.</p></section>
+<div class="grid">
+<div class="tile">🛠️<br><b>Orçamento manual</b><br><span class="hint">Você recebe o valor após análise.</span></div>
+<div class="tile">📲<br><b>Atendimento direto</b><br><span class="hint">Seu pedido vai para nosso WhatsApp.</span></div>
+</div>
+<section class="card">
+<h2>Solicitar orçamento</h2>
+<form id="requestForm">
+<label for="nome">Seu nome</label><input id="nome" required placeholder="Como podemos te chamar?">
+<label for="telefone">Seu WhatsApp</label><input id="telefone" required inputmode="tel" placeholder="(87) 99999-9999">
+<label for="marca">Marca do celular</label>
+<select id="marca" required><option value="">Selecione</option><option>Samsung</option><option>Motorola</option><option>Apple iPhone</option><option>Xiaomi</option><option>Realme</option><option>Outra</option></select>
+<label for="modelo">Modelo do aparelho</label><input id="modelo" required placeholder="Ex.: Galaxy A15, iPhone 11">
+<label for="defeito">Qual é o defeito?</label>
+<select id="defeito" required><option value="">Selecione</option><option>Tela quebrada ou display</option><option>Bateria não segura carga</option><option>Não liga</option><option>Não carrega</option><option>Conector de carga</option><option>Câmera</option><option>Áudio ou microfone</option><option>Molhou</option><option>Outro problema</option></select>
+<label for="detalhes">Conte mais detalhes (opcional)</label><textarea id="detalhes" placeholder="Descreva o que aconteceu com o aparelho..."></textarea>
+<label for="foto">Foto do aparelho (opcional)</label><input id="foto" type="file" accept="image/*">
+<p class="hint">Ao enviar, o WhatsApp será aberto com os dados do pedido. Você poderá anexar fotos diretamente na conversa.</p>
+<button type="submit">Enviar pedido pelo WhatsApp</button>
+<div class="success" id="ok">Pedido preparado! Finalize o envio na conversa do WhatsApp.</div>
+</form>
+</section>
+<section class="card">
+<h2>Acompanhar atendimento</h2>
+<p class="hint">Nesta primeira versão, o acompanhamento será feito diretamente pelo WhatsApp. Informe seu código de atendimento na conversa para consultar o andamento.</p>
+<a class="btn secondary" href="https://wa.me/5587991439400?text=Ol%C3%A1!%20Quero%20consultar%20meu%20atendimento." target="_blank" rel="noopener">Consultar pelo WhatsApp</a>
+</section>
+<section class="card">
+<h2>Fale com a Wesley Assistência</h2>
+<p class="hint">Atendimento pelo WhatsApp: (87) 99143-9400</p>
+<a class="btn" href="https://wa.me/5587991439400" target="_blank" rel="noopener">Abrir WhatsApp</a>
+</section>
+</main>
+<footer>Wesley Assistência • Atendimento online</footer>
+<script>
+const WHATSAPP = "5587991439400";
+document.getElementById("requestForm").addEventListener("submit", function(e){
+ e.preventDefault();
+ const v=id=>document.getElementById(id).value.trim();
+ const msg = [
+ "Olá! Quero solicitar um orçamento na Wesley Assistência.",
+ "Nome: "+v("nome"),
+ "Meu WhatsApp: "+v("telefone"),
+ "Marca: "+v("marca"),
+ "Modelo: "+v("modelo"),
+ "Defeito: "+v("defeito"),
+ "Detalhes: "+(v("detalhes")||"Não informado"),
+ "Aguardo a análise e o orçamento."
+ ].join("\n");
+ document.getElementById("ok").style.display="block";
+ window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg),"_blank");
+});
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
+</script>
+</body></html>

@@ -1,0 +1,9 @@
+{
+  "name": "Wesley Assistência",
+  "short_name": "Wesley Assistência",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#050b14",
+  "theme_color": "#071426",
+  "description": "Solicite orçamento para conserto de celulares."
+}
